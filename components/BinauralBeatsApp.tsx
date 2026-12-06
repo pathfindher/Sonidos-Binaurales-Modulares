@@ -98,17 +98,16 @@ function AuroraWaveform({
 }: any) {
   const meshRef = useRef<THREE.Mesh>(null!);
   const materialRef = useRef<THREE.ShaderMaterial>(null!);
-  const byteDataArray = useMemo(() => new Uint8Array(128), []);
-  const floatDataArray = useMemo(() => new Float32Array(128), []);
+  const byteDataArrayRef = useRef(new Uint8Array(128));
   const lastHue = useRef<number>(baseHue);
 
-  const audioTexture = useMemo(() => {
-    const tex = new THREE.DataTexture(floatDataArray, 128, 1, THREE.RedFormat, THREE.FloatType);
+  const [audioTexture] = useState(() => {
+    const tex = new THREE.DataTexture(new Float32Array(128), 128, 1, THREE.RedFormat, THREE.FloatType);
     tex.needsUpdate = true;
     return tex;
-  }, [floatDataArray]);
+  });
 
-  const uniforms = useMemo(() => ({
+  const [uniforms] = useState(() => ({
     uTime: { value: 0 },
     uColorPrev: { value: new THREE.Color().setHSL(baseHue / 360, 0.7, 0.6) },
     uColorNext: { value: new THREE.Color().setHSL(baseHue / 360, 0.7, 0.6) },
@@ -116,7 +115,7 @@ function AuroraWaveform({
     uAudioBuffer: { value: audioTexture },
     uIsPlaying: { value: 0.0 },
     uMaxAmplitude: { value: 1.5 }
-  }), [audioTexture]);
+  }));
 
   useFrame((state) => {
     const { clock } = state;
@@ -139,9 +138,11 @@ function AuroraWaveform({
       materialRef.current.uniforms.uIsPlaying.value = THREE.MathUtils.lerp(materialRef.current.uniforms.uIsPlaying.value, isPlaying ? 1.0 : 0.0, 0.05);
 
       if (isPlaying && analyserRef.current) {
-        analyserRef.current.getByteTimeDomainData(byteDataArray);
-        for (let i = 0; i < 128; i++) { floatDataArray[i] = (byteDataArray[i] - 128.0) / 128.0; }
-        materialRef.current.uniforms.uAudioBuffer.value.needsUpdate = true;
+        analyserRef.current.getByteTimeDomainData(byteDataArrayRef.current);
+        const tex = materialRef.current.uniforms.uAudioBuffer.value as THREE.DataTexture;
+        const data = tex.image.data as Float32Array;
+        for (let i = 0; i < 128; i++) { data[i] = (byteDataArrayRef.current[i] - 128.0) / 128.0; }
+        tex.needsUpdate = true;
       }
     }
 

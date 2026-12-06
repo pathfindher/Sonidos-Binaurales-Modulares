@@ -1,6 +1,13 @@
 # 🧠 Neuro-Sync Engine (v1.2.0)
 ### Plataforma Modular de Síntesis Neuroacústica Avanzada y Entrenamiento Cerebral
 
+![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-GLSL-000000?style=flat-square&logo=three.js)
+![Electron](https://img.shields.io/badge/Electron-Desktop-47848F?style=flat-square&logo=electron&logoColor=white)
+![Web Audio API](https://img.shields.io/badge/Web_Audio_API-DSP-8B5CF6?style=flat-square)
+
 El **Neuro-Sync Engine** es un sofisticado entorno de síntesis de audio digital diseñado para el arrastre cerebral (*brainwave entrainment*) y la inducción de estados cognitivos profundos. Fusionando generadores de ondas binaurales de alta fidelidad con un secuenciador de pulsos isocrónicos híbridos (fuentes sintéticas y muestras orgánicas), la plataforma provee una experiencia clínica y envolvente envuelta en una interfaz interactiva de estética *iridiscente y glassmorphic*.
 
 Desarrollado como una aplicación web moderna de Next.js y empaquetado para escritorio mediante Electron, el motor utiliza procesamiento en tiempo real con la **Web Audio API** y visualizaciones procedimentales aceleradas por GPU a través de **Three.js/GLSL Shaders**.
@@ -11,7 +18,7 @@ Desarrollado como una aplicación web moderna de Next.js y empaquetado para escr
 
 Aquí puede apreciarse la aplicación en funcionamiento, mostrando el visualizador espectral Aurora 3D acoplado al motor de síntesis, los controles interactivos de audio y el HUD de iluminación dinámica:
 
-![Demostración de Neuro-Sync Engine](./bi
+> 🎥 **[Ver demostración en video (`binauralbeat.mp4`)](./binauralbeat.mp4)**
 
 ---
 
@@ -104,7 +111,7 @@ graph TD
 
 ### 1. Clonar el Proyecto
 ```bash
-git clone https://github.com/DanielDobles/Sonidos-Binaurales-Modulares.git
+git clone https://github.com/pathfindher/Sonidos-Binaurales-Modulares.git
 cd Sonidos-Binaurales-Modulares
 ```
 
